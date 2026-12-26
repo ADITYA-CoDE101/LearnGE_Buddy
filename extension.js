@@ -67,9 +67,6 @@ class Indicator extends PanelMenu.Button {
         this._isRunning = false;       // Is stopwatch currently running
         this._timerId   = null;        // Timer ID for updates
 
-        // Create menu section
-        this._createMenuItems();
-
         // The History flags
         this._historyVisible = false;    // is history panel open right now?
         this._historyItems   = [];       // list of menu items we added (so we can remove them)
@@ -78,6 +75,9 @@ class Indicator extends PanelMenu.Button {
         this._sessionFlg = false;        // It will monitor if the change occuers in the same session or new session
         this._activity = null;
         this._description = null;
+
+        // Create menu section
+        this._createMenuItems();
     }
 
 // ⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼
@@ -205,7 +205,8 @@ class Indicator extends PanelMenu.Button {
         // Here we are grabbing the internal text actors to listen for the key presses
         const entryClutterText = entryField.get_clutter_text();
 
-        const keyPressId = entryClutterText.connect('key-press-event', (actor, event) => {
+        // Store on 'this' so we can disconnect later
+        this._keyPressId = entryClutterText.connect('key-press-event', (actor, event) => {
             //Check if the pressed key is Enter
             if (event.get_key_symbol() === Clutter.KEY_Return){
                 console.log(`User entered the input text: ${entryField.get_text()}`);
@@ -219,6 +220,9 @@ class Indicator extends PanelMenu.Button {
             }
             return Clutter.EVENT_PROPAGATE;
         })
+
+         // Store the clutter text too, so we can disconnect from it
+        this._entryClutterText = entryClutterText;
 
     }
 
@@ -282,7 +286,7 @@ class Indicator extends PanelMenu.Button {
 
         // only save if there's something worth saving . I also meed to add a prompt at will ask to save or not.
         if(duration >= 5) {
-            saveSession(start, end, this._activity, 'completed Number system');
+            saveSession(start, end, this._activity, '');
             console.log(`[study-timer] Saved ${duration}s session`);
         }
         
@@ -299,7 +303,8 @@ class Indicator extends PanelMenu.Button {
 
         // Reset the Entry value
         this._myEntry.set_text('');
-        this._myEntry.reactive = false;
+        this._myEntry.reactive = true;   // ready for next session immediately
+        this._myEntry.grab_key_focus();   // cursor goes straight to input field
 
         
         // Update displays
@@ -394,6 +399,12 @@ class Indicator extends PanelMenu.Button {
 // ⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼
 
     destroy() {
+        // Disconnect signal handler — prevents memory leak
+        if (this._keyPressId && this._entryClutterText) {
+            this._entryClutterText.disconnect(this._keyPressId);
+            this._keyPressId = null;
+        }
+
         if (this._timerId) {
             GLib.source_remove(this._timerId);
             this._timerId = null;

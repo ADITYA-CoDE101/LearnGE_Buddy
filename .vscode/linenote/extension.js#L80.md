@@ -1,0 +1,1 @@
+_createMenuItems() itself doesn't use these flags, so it doesn't crash. But it's bad practice — always declare ALL your state variables BEFORE calling any method that might use them. Move the history flags to BEFORE _createMenuItems()
