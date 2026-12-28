@@ -1,56 +1,235 @@
-/* Add your custom extension styling here */
-/* Stopwatch styling */
-.stopwatch-display {
-    font-size: 32px;
-    font-weight: bold;
-    padding: 15px;
-    text-align: center;
-    color: #ffffff;
+.study-header {
+    spacing: 8px;
+    padding: 5px 4px 2px;
 }
 
-.stopwatch-menu {
-    padding: 10px;
+.study-title {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.study-timer-panel {
+    width: 300px;
+    align-items: center;
+    padding: 10px 8px 12px;
+    background-color: rgba(128, 128, 128, 0.10);
+    border-radius: 8px;
+}
+
+.study-timer {
+    font-size: 30px;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+.study-caption {
+    max-width: 280px;
+    padding-top: 2px;
+    font-size: 11px;
+    color: rgba(128, 128, 128, 1.0);
+}
+
+.study-stats {
+    width: 300px;
+    spacing: 12px;
+    padding: 5px 8px 2px;
+}
+
+.study-stat-label {
+    font-size: 9px;
+    font-weight: bold;
+    color: rgba(128, 128, 128, 1.0);
+}
+
+.study-stat-value {
+    padding-top: 2px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.study-chart {
+    width: 300px;
+    height: 68px;
+    spacing: 8px;
+    padding: 5px 8px 3px;
+}
+
+.study-chart-column {
+    height: 60px;
+    spacing: 4px;
+}
+
+.study-chart-bar {
+    min-height: 3px;
+    border-radius: 3px;
+    background-color: #3584e4;
+}
+
+.study-chart-today {
+    background-color: #26a269;
+}
+
+.study-chart-label {
+    font-size: 9px;
+    color: rgba(128, 128, 128, 1.0);
+}
+
+.study-entry {
+    min-height: 32px;
+    border-radius: 6px;
+}
+
+.study-controls {
+    width: 300px;
+    spacing: 5px;
+    padding: 4px 8px 8px;
 }
 
 .stopwatch-btn {
-    padding: 8px 12px;
-    font-size: 12px;
+    min-height: 28px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    font-size: 10px;
     font-weight: bold;
-    border-radius: 4px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
     color: #ffffff;
 }
 
-.stopwatch-btn:hover:active {
-    opacity: 0.8;
+.stopwatch-btn:hover {
+    brightness: 1.12;
+}
+
+.stopwatch-btn:active {
+    brightness: 0.9;
 }
 
 .stopwatch-btn:insensitive {
-    opacity: 0.4;
+    opacity: 0.45;
 }
 
 .stopwatch-btn-start {
-    background-color: #2ecc71;
-}
-
-.stopwatch-btn-start:hover {
-    background-color: #27ae60;
+    background-color: #26a269;
 }
 
 .stopwatch-btn-pause {
-    background-color: #f39c12;
-}
-
-.stopwatch-btn-pause:hover {
-    background-color: #d68910;
+    background-color: #c88800;
 }
 
 .stopwatch-btn-reset {
-    background-color: #e74c3c;
+    background-color: #c01c28;
 }
 
-.stopwatch-btn-reset:hover {
-    background-color: #c0392b;
+.stopwatch-btn-history {
+    background-color: rgba(128, 128, 128, 0.28);
+    color: inherit;
+}
+
+.daily-task-heading {
+    width: 300px;
+    padding: 7px 8px 2px;
+}
+
+.daily-task-summary {
+    width: 300px;
+    spacing: 12px;
+    padding: 3px 8px;
+}
+
+.task-chart {
+    width: 300px;
+    height: 52px;
+    spacing: 8px;
+    padding: 2px 8px 5px;
+}
+
+.task-chart-column {
+    height: 46px;
+    spacing: 3px;
+}
+
+.task-chart-bar {
+    min-height: 3px;
+    border-radius: 3px;
+    background-color: #3584e4;
+}
+
+.task-chart-today {
+    background-color: #26a269;
+}
+
+.task-chart-label {
+    font-size: 9px;
+    color: rgba(128, 128, 128, 1.0);
+}
+
+.daily-task-list {
+    width: 300px;
+    spacing: 4px;
+    padding: 3px 7px;
+}
+
+.daily-task-row {
+    spacing: 5px;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: rgba(128, 128, 128, 0.09);
+}
+
+.daily-task-name {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.daily-task-period,
+.daily-task-empty {
+    font-size: 9px;
+    color: rgba(128, 128, 128, 1.0);
+}
+
+.daily-task-dates {
+    width: 300px;
+    spacing: 6px;
+    padding: 2px 7px;
+}
+
+.daily-task-dates .study-entry {
+    min-height: 28px;
+    padding: 3px 6px;
+    font-size: 10px;
+}
+
+.daily-task-submit {
+    width: 300px;
+    spacing: 6px;
+    padding: 2px 7px 7px;
+}
+
+.daily-task-feedback {
+    max-width: 165px;
+    font-size: 9px;
+    color: rgba(128, 128, 128, 1.0);
+}
+
+.task-check-button,
+.task-remove-button,
+.task-add-button {
+    min-height: 25px;
+    padding: 4px 7px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: bold;
+    background-color: rgba(128, 128, 128, 0.24);
+}
+
+.task-check-done {
+    color: #ffffff;
+    background-color: #26a269;
+}
+
+.task-remove-button {
+    color: #c01c28;
+}
+
+.task-add-button {
+    color: #ffffff;
+    background-color: #3584e4;
 }

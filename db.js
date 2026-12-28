@@ -45,16 +45,24 @@ function _readData(){
     try{
         // GLib.file_get_contents returns [ok, bytes]
         const [ok, bytes] = GLib.file_get_contents(DATA_FILE);
-        if (!ok) return { sessions: [ ]};
+        if (!ok) return { sessions: [], tasks: [] };
 
         // bytes is a unit 8 Array, we decode it to  string, then parse JSON
         const text = new TextDecoder().decode(bytes);
-        return JSON.parse(text);
+        const data = JSON.parse(text);
+        if (!data || typeof data !== 'object')
+            return { sessions: [], tasks: [] };
+
+        return {
+            ...data,
+            sessions: Array.isArray(data.sessions) ? data.sessions : [],
+            tasks: Array.isArray(data.tasks) ? data.tasks : [],
+        };
 
     }catch (e) {
         // FIle doesn;t exist yet, ot is corrupt  - start fresh
         console.warn(`[study-timer] Could not read data file: ${e.message}`);
-        return { sessions: [] };
+        return { sessions: [], tasks: [] };
     }
 }
 
@@ -79,6 +87,13 @@ function _formatHMS(totalSeconds) {
     const m = Math.floor((totalSeconds % 3600) / 60);
     const s = totalSeconds % 60;
     return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function _isValidDate(date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date))
+        return false;
+    const parsed = new Date(`${date}T00:00:00Z`);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
 }
 
 // ─── PUBLIC API ───────────────────────────────────────────────────────────────
@@ -149,4 +164,54 @@ export function getTotalSecondsForDate(dateStr) {
     const sessions = getSessionsByDate(dateStr);
     // Like: sum(s['duration_seconds'] for s in sessions)
     return sessions.reduce((total, s) => total + s.duration_seconds, 0);
+}
+
+export function getAllDailyTasks() {
+    return _readData().tasks;
+}
+
+export function addDailyTask(title, startDate, endDate) {
+    const cleanTitle = title.trim();
+    if (!cleanTitle || !_isValidDate(startDate) || !_isValidDate(endDate) || startDate > endDate)
+        return null;
+
+    const data = _readData();
+    const task = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        title: cleanTitle,
+        start_date: startDate,
+        end_date: endDate,
+        completed_dates: [],
+    };
+    data.tasks.push(task);
+    _writeData(data);
+    return task;
+}
+
+export function toggleDailyTask(taskId, date) {
+    const data = _readData();
+    const task = data.tasks.find(item => item.id === taskId);
+    if (!task || !_isValidDate(date) || date < task.start_date || date > task.end_date)
+        return false;
+
+    if (!Array.isArray(task.completed_dates))
+        task.completed_dates = [];
+    const completionIndex = task.completed_dates.indexOf(date);
+    if (completionIndex >= 0)
+        task.completed_dates.splice(completionIndex, 1);
+    else
+        task.completed_dates.push(date);
+    _writeData(data);
+    return completionIndex < 0;
+}
+
+export function deleteDailyTask(taskId) {
+    const data = _readData();
+    const taskIndex = data.tasks.findIndex(task => task.id === taskId);
+    if (taskIndex < 0)
+        return false;
+
+    data.tasks.splice(taskIndex, 1);
+    _writeData(data);
+    return true;
 }

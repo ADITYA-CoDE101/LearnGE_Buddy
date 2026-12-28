@@ -1,0 +1,13 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "gnome-extensions": true,
+        "/^node --check extension\\.js$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node --check extension\\.js && node --check db\\.js$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
